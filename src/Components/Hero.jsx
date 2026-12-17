@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { Typewriter } from 'react-simple-typewriter'
+import { SiJavascript, SiMongodb, SiNodedotjs, SiReact, SiSupabase } from 'react-icons/si'
 import { useStore } from '../../Zustand/store'
 
 const Hero = () => {
@@ -123,7 +124,15 @@ const Hero = () => {
         </div>
       </div>
       <div className="hero-techline" aria-label={lang === 'es' ? 'Tecnologías principales' : 'Main technologies'}>
-        <span>React</span><i /><span>JavaScript</span><i /><span>Node.js</span><i /><span>MongoDB</span><i /><span>Supabase</span>
+        <span className="techline-item"><SiReact aria-hidden="true" />React</span>
+        <i />
+        <span className="techline-item"><SiJavascript aria-hidden="true" />JavaScript</span>
+        <i />
+        <span className="techline-item"><SiNodedotjs aria-hidden="true" />Node.js</span>
+        <i />
+        <span className="techline-item"><SiMongodb aria-hidden="true" />MongoDB</span>
+        <i />
+        <span className="techline-item"><SiSupabase aria-hidden="true" />Supabase</span>
       </div>
     </section>
   )
