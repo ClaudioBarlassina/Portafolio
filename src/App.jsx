@@ -3,12 +3,14 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Routes, Route } from 'react-router-dom'
 import Home from './Components/Home'
+import { useStore } from '../Zustand/store'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const SECTIONS = ['hero', 'about', 'projects', 'contact']
+const SECTIONS = ['hero', 'projects', 'about', 'contact']
 
 function App() {
+  const { lang, t } = useStore()
   const appRef = useRef(null)
   const progressRef = useRef(null)
   const [activeSection, setActiveSection] = useState('hero')
@@ -61,13 +63,13 @@ function App() {
       <div ref={progressRef} className="scroll-progress" />
 
       {/* Section progress dots */}
-      <nav className="section-progress" aria-label="Section navigation">
-        {SECTIONS.map((id) => (
+      <nav className="section-progress" aria-label={lang === 'es' ? 'Navegación por secciones' : 'Section navigation'}>
+        {SECTIONS.map((id, index) => (
           <a
             key={id}
             href={`#${id}`}
             className={`section-progress-dot ${activeSection === id ? 'active' : ''}`}
-            aria-label={`Go to ${id}`}
+            aria-label={`${lang === 'es' ? 'Ir a' : 'Go to'} ${[t.navbar.home, t.navbar.projects, t.navbar.about, t.navbar.contact][index]}`}
           />
         ))}
       </nav>

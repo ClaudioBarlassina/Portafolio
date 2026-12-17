@@ -1,19 +1,21 @@
 import { useState, useEffect, useRef } from 'react'
 import { GiHamburgerMenu } from 'react-icons/gi'
 import gsap from 'gsap'
-import logoCB from '../../public/logoCB1.png'
 import { useStore } from '../../Zustand/store'
 import españa from '../assets/espana.png'
 import usa from '../assets/usa.png'
 
-const SECTION_IDS = ['hero', 'about', 'projects', 'contact']
+const SECTION_IDS = ['hero', 'projects', 'about', 'contact']
 
 const Navbar = () => {
-  const { setlang, t } = useStore()
+  const { lang, setlang, t } = useStore()
   const [isOpen, setOpen] = useState(false)
   const navbarRef = useRef(null)
-  const activeLinkRef = useRef(null)
   const glowAnimRef = useRef(null)
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
 
   // ── Entry animation ──
   useEffect(() => {
@@ -34,11 +36,11 @@ const Navbar = () => {
       const opacity = Math.min(0.95, 0.85 + scrollY * 0.0008)
       const borderColor =
         scrollY > 50
-          ? 'rgba(100, 255, 218, 0.12)'
-          : 'rgba(255, 255, 255, 0.06)'
+          ? 'rgba(0, 217, 255, 0.16)'
+          : 'rgba(27, 49, 80, 0.65)'
 
       gsap.to(navbar, {
-        backgroundColor: `rgba(15, 12, 41, ${opacity})`,
+        backgroundColor: `rgba(5, 11, 24, ${opacity})`,
         borderBottomColor: borderColor,
         duration: 0.3,
         ease: 'power1.out',
@@ -67,8 +69,8 @@ const Navbar = () => {
       if (activeLink) {
         if (glowAnimRef.current) glowAnimRef.current.kill()
         glowAnimRef.current = gsap.to(activeLink, {
-          color: '#64ffda',
-          textShadow: '0 0 12px rgba(100, 255, 218, 0.5), 0 0 30px rgba(100, 255, 218, 0.2)',
+          color: '#00D9FF',
+          textShadow: '0 0 12px rgba(0, 217, 255, 0.35)',
           duration: 0.4,
           ease: 'power2.out',
           overwrite: 'auto',
@@ -77,7 +79,7 @@ const Navbar = () => {
         linkEls.forEach((link) => {
           if (!link.classList.contains('nav-link-active')) {
             gsap.to(link, {
-              color: '#8888a8',
+              color: '#A5B2C8',
               textShadow: 'none',
               duration: 0.3,
               ease: 'power2.out',
@@ -112,14 +114,6 @@ const Navbar = () => {
     return () => observers.forEach((obs) => obs.disconnect())
   }, [])
 
-  // ── Close mobile menu on link click ──
-  useEffect(() => {
-    const links = document.querySelectorAll('.navbar-desplegable a, .navbar-links a')
-    links.forEach((link) => {
-      link.addEventListener('click', () => setOpen(false))
-    })
-  }, [])
-
   function handlerOpen() {
     setOpen(!isOpen)
   }
@@ -127,31 +121,33 @@ const Navbar = () => {
   return (
     <nav className="navbar" ref={navbarRef}>
       <div className="navbar-logo">
-        <img src={logoCB} alt="Claudio Barlassina" className="logoCB" />
+        <a href="#hero" className="brand-mark" aria-label={lang === 'es' ? 'Claudio Barlassina, inicio' : 'Claudio Barlassina, home'}>CB<span>↗</span></a>
       </div>
       <div className="navbar-lang">
-        <button className="navbar-button-lang" onClick={() => setlang('es')}>
+        <button className="navbar-button-lang" type="button" aria-label="Español" title="Español" onClick={() => setlang('es')}>
           <img src={españa} alt="Español" />
+          <span>ES</span>
         </button>
-        <button className="navbar-button-lang" onClick={() => setlang('en')}>
+        <button className="navbar-button-lang" type="button" aria-label="English" title="English" onClick={() => setlang('en')}>
           <img src={usa} alt="English" />
+          <span>EN</span>
         </button>
       </div>
-      <div className="icono-hambur">
-        <GiHamburgerMenu onClick={handlerOpen} />
-      </div>
+      <button className="icono-hambur" type="button" onClick={handlerOpen} aria-label={isOpen ? (lang === 'es' ? 'Cerrar menú' : 'Close menu') : (lang === 'es' ? 'Abrir menú' : 'Open menu')} aria-expanded={isOpen}>
+        <GiHamburgerMenu />
+      </button>
       <ul className="navbar-links">
         <li><a href="#hero">{t.navbar.home}</a></li>
-        <li><a href="#about">{t.navbar.about}</a></li>
         <li><a href="#projects">{t.navbar.projects}</a></li>
+        <li><a href="#about">{t.navbar.about}</a></li>
         <li><a href="#contact">{t.navbar.contact}</a></li>
       </ul>
       <div className={`navbar-cont-desplegable ${isOpen ? 'open' : ''}`}>
         <ul className="navbar-desplegable">
-          <li><a href="#hero">{t.navbar.home}</a></li>
-          <li><a href="#about">{t.navbar.about}</a></li>
-          <li><a href="#projects">{t.navbar.projects}</a></li>
-          <li><a href="#contact">{t.navbar.contact}</a></li>
+          <li><a href="#hero" onClick={() => setOpen(false)}>{t.navbar.home}</a></li>
+          <li><a href="#projects" onClick={() => setOpen(false)}>{t.navbar.projects}</a></li>
+          <li><a href="#about" onClick={() => setOpen(false)}>{t.navbar.about}</a></li>
+          <li><a href="#contact" onClick={() => setOpen(false)}>{t.navbar.contact}</a></li>
         </ul>
       </div>
     </nav>

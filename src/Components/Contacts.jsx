@@ -120,6 +120,9 @@ const Contacts = () => {
       <div className="conteiner-contacto" ref={contentRef}>
         <div className="seccion1-contacto">
           <p className="parrafo">{t.contact.description}</p>
+          <a className="enlases contact-cta" href="mailto:claudio_barlassina_ar@hotmail.com">
+            {t.contact.cta}<span aria-hidden="true">→</span>
+          </a>
         </div>
         <div className="seccion2-contacto">
           <p className="contact-location">{t.contact.location}</p>

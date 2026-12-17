@@ -4,7 +4,7 @@ import { Typewriter } from 'react-simple-typewriter'
 import { useStore } from '../../Zustand/store'
 
 const Hero = () => {
-  const { t } = useStore()
+  const { lang, t } = useStore()
   const heroRef = useRef(null)
   const titleRef = useRef(null)
   const subtitleRef = useRef(null)
@@ -12,39 +12,14 @@ const Hero = () => {
   const btnRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // ── 1. SPLIT TEXT: Title word-by-word ──
-      const titleEl = titleRef.current
-      if (titleEl) {
-        const words = titleEl.textContent.split(' ')
-        titleEl.innerHTML = ''
-        const wordSpans = words.map((word, i) => {
-          const span = document.createElement('span')
-          span.textContent = word
-          span.style.display = 'inline-block'
-          span.style.marginRight = '0.35em'
-          span.style.willChange = 'transform, opacity'
-          titleEl.appendChild(span)
-          if (i < words.length - 1) {
-            titleEl.appendChild(document.createTextNode('\u00A0'))
-          }
-          return span
-        })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-        gsap.fromTo(
-          wordSpans,
-          { y: 80, opacity: 0, rotateX: -30, scale: 0.85 },
-          {
-            y: 0,
-            opacity: 1,
-            rotateX: 0,
-            scale: 1,
-            duration: 0.7,
-            stagger: 0.08,
-            ease: 'back.out(1.7)',
-          }
-        )
-      }
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        titleRef.current,
+        { y: 32, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
+      )
 
       // ── 2. Subtitle container fade-in ──
       if (subtitleRef.current) {
@@ -71,16 +46,6 @@ const Hero = () => {
         { y: 0, opacity: 1, duration: 0.5, delay: 1.2, ease: 'power3.out' }
       )
 
-      // ── 5. CTA gentle pulse ──
-      gsap.to(btnRef.current, {
-        scale: 1.04,
-        boxShadow: '0 0 30px rgba(100, 255, 218, 0.25)',
-        duration: 1.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        delay: 2.0,
-      })
     }, heroRef)
 
     // ── Floating decorative particles (unchanged) ──
@@ -94,7 +59,7 @@ const Hero = () => {
         position: absolute;
         width: ${Math.random() * 4 + 2}px;
         height: ${Math.random() * 4 + 2}px;
-        background: rgba(100, 255, 218, ${Math.random() * 0.25 + 0.08});
+        background: rgba(0, 217, 255, ${Math.random() * 0.2 + 0.06});
         border-radius: 50%;
         pointer-events: none;
         left: ${Math.random() * 100}%;
@@ -117,7 +82,10 @@ const Hero = () => {
     }
 
     return () => {
-      particles.forEach((p) => p.remove())
+      particles.forEach((p) => {
+        gsap.killTweensOf(p)
+        p.remove()
+      })
       ctx.revert()
     }
   }, [])
@@ -127,22 +95,33 @@ const Hero = () => {
       <div className="hero-overlay" />
       <div className="hero-content">
         <div className="cont-pri">
-          <h2 ref={titleRef}>{t.home.title}</h2>
-          <h1 ref={subtitleRef}>
+          <p className="hero-kicker">{t.home.title.replace('Claudio Barlassina', '').replace(/[,\s]+$/, '')}</p>
+          <h1 ref={titleRef}>Claudio <span className="name-accent">Barlassina</span></h1>
+          <h2 ref={subtitleRef} className="hero-role">
             <Typewriter
+              key={lang}
               words={[t.home.subtitle]}
               cursor
               cursorStyle="|"
-              typeSpeed={200}
+              typeSpeed={100}
               deleteSpeed={0}
               delaySpeed={10000}
             />
-          </h1>
+          </h2>
           <p ref={descriptionRef}>{t.home.description}</p>
-          <a href="#projects" className="enlases" ref={btnRef}>
-            {t.home.button}
-          </a>
+          <div className="hero-actions">
+            <a href="#projects" className="enlases" ref={btnRef}>{t.home.button} <span aria-hidden="true">→</span></a>
+            <a href="#contact" className="enlases enlases-outline">{t.navbar.contact}</a>
+          </div>
         </div>
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-visual-glow" />
+          <img src="/hero-notebook.png" alt="" fetchPriority="high" />
+          <span className="hero-code-label">{"<build.ideas />"}</span>
+        </div>
+      </div>
+      <div className="hero-techline" aria-label={lang === 'es' ? 'Tecnologías principales' : 'Main technologies'}>
+        <span>React</span><i /><span>JavaScript</span><i /><span>Node.js</span><i /><span>MongoDB</span><i /><span>Supabase</span>
       </div>
     </section>
   )

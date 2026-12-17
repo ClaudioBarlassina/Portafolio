@@ -143,7 +143,7 @@ const About = () => {
 
         const onEnter = () => {
           gsap.to(item, {
-            boxShadow: '0 14px 36px rgba(100, 255, 218, 0.18)',
+            boxShadow: '0 14px 36px rgba(0, 217, 255, 0.16)',
             duration: 0.3,
             ease: 'power2.out',
           })
@@ -159,7 +159,7 @@ const About = () => {
 
         const onLeave = () => {
           gsap.to(item, {
-            boxShadow: '0 0 0 rgba(100, 255, 218, 0)',
+            boxShadow: '0 0 0 rgba(0, 217, 255, 0)',
             duration: 0.3,
             ease: 'power2.out',
           })
@@ -207,13 +207,16 @@ const About = () => {
             <a href="#projects" className="enlases enlases-outline">{t.about.ctaProjects}</a>
           </div>
         </div>
-        <div className="about-sec2" ref={skillsRef}>
-          {skills.map((skill, i) => (
-            <div className="skill-item" key={i}>
-              <img src={skill.src} alt={skill.name} />
-              <span className="skill-name">{skill.name}</span>
-            </div>
-          ))}
+        <div className="about-sec2">
+          <h3 className="skills-title">{t.about.skillsTitle}</h3>
+          <div className="skills-grid" ref={skillsRef}>
+            {skills.map((skill, i) => (
+              <div className="skill-item" key={i}>
+                <img src={skill.src} alt="" />
+                <span className="skill-name">{skill.name}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
