@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { Typewriter } from 'react-simple-typewriter'
 import { useStore } from '../../Zustand/store'
@@ -9,49 +9,45 @@ const Hero = () => {
   const titleRef = useRef(null)
   const subtitleRef = useRef(null)
   const descriptionRef = useRef(null)
-  const btnRef = useRef(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        titleRef.current,
-        { y: 32, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
-      )
-
-      // ── 2. Subtitle container fade-in ──
-      if (subtitleRef.current) {
-        gsap.fromTo(
-          subtitleRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.6, delay: 0.8, ease: 'power3.out' }
-        )
-      }
-
-      // ── 3. Description fade-in ──
-      if (descriptionRef.current) {
-        gsap.fromTo(
-          descriptionRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.5, delay: 1.0, ease: 'power2.out' }
-        )
-      }
-
-      // ── 4. Button entry ──
-      gsap.fromTo(
-        btnRef.current,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, delay: 1.2, ease: 'power3.out' }
-      )
-
-    }, heroRef)
-
-    // ── Floating decorative particles (unchanged) ──
-    const particles = []
     const heroEl = heroRef.current
     if (!heroEl) return
+
+    const ctx = gsap.context(() => {
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+      intro.fromTo(
+        titleRef.current,
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, clearProps: 'transform' }
+      )
+
+      intro.fromTo(
+        subtitleRef.current,
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, clearProps: 'transform' },
+        '-=0.36'
+      )
+
+      intro.fromTo(
+        descriptionRef.current,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'transform' },
+        '-=0.3'
+      )
+
+      intro.fromTo(
+        heroEl.querySelectorAll('.hero-actions a'),
+        { y: 10, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.4, stagger: 0.08, clearProps: 'transform' },
+        '-=0.28'
+      )
+    }, heroRef)
+
+    const particles = []
 
     for (let i = 0; i < 10; i++) {
       const p = document.createElement('div')
@@ -110,13 +106,19 @@ const Hero = () => {
           </h2>
           <p ref={descriptionRef}>{t.home.description}</p>
           <div className="hero-actions">
-            <a href="#projects" className="enlases" ref={btnRef}>{t.home.button} <span aria-hidden="true">→</span></a>
+            <a href="#projects" className="enlases">{t.home.button} <span aria-hidden="true">→</span></a>
             <a href="#contact" className="enlases enlases-outline">{t.navbar.contact}</a>
           </div>
         </div>
         <div className="hero-visual" aria-hidden="true">
           <div className="hero-visual-glow" />
-          <img src="/hero-notebook.png" alt="" fetchPriority="high" />
+          <img
+            src="/hero-notebook.png"
+            alt=""
+            width={1672}
+            height={941}
+            fetchPriority="high"
+          />
           <span className="hero-code-label">{"<build.ideas />"}</span>
         </div>
       </div>

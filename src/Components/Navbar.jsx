@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { GiHamburgerMenu } from 'react-icons/gi'
 import gsap from 'gsap'
 import { useStore } from '../../Zustand/store'
@@ -18,12 +18,14 @@ const Navbar = () => {
   }, [lang])
 
   // ── Entry animation ──
-  useEffect(() => {
-    gsap.fromTo(
+  useLayoutEffect(() => {
+    const intro = gsap.fromTo(
       navbarRef.current,
-      { y: -80, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }
+      { y: -12, opacity: 0.85 },
+      { y: 0, opacity: 1, duration: 0.65, ease: 'power2.out', clearProps: 'transform' }
     )
+
+    return () => intro.kill()
   }, [])
 
   // ── Scroll-based opacity & border effect ──
