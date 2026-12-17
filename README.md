@@ -31,7 +31,20 @@ Soy **Claudio Barlassina**, desarrollador web **Full-Stack** enfocado en crear a
 - Descripción: tienda online de accesorios (ecommerce).
 - Demo: https://ecommerce-star-six.vercel.app/
 
-> Si querés, puedo sumar más proyectos con descripción corta, stack y repositorio cuando me pases los datos.
+### finanzX
+- Descripción: app web/PWA para organizar finanzas del hogar (gastos, ingresos y compromisos), con cuentas compartidas por hogar.
+- Demo: https://finanzx.vercel.app
+- Código: https://github.com/ClaudioBarlassina/finanzx
+
+### Postres Antojitos
+- Descripción: tienda web de postres caseros con catálogo, carrito y pedidos por WhatsApp; incluye panel de administración.
+- Demo: https://postres-antojitos.vercel.app
+- Código: https://github.com/ClaudioBarlassina/PostresAntojitos
+
+### LiveTV (en actualización)
+- Descripción: app de streaming de TV en vivo (Android TV, Apple TV y Web), orientada a eventos como el Mundial 2026.
+- Demo: https://like-tv.vercel.app
+- Código: https://github.com/ClaudioBarlassina/LiveTV
 
 ---
 
