@@ -1,9 +1,17 @@
 # Portfolio – Claudio Barlassina
 
-Portafolio personal donde presento proyectos desarrollados como
-Full-Stack Web Developer.
+Portafolio personal donde presento proyectos desarrollados como **Full-Stack Web Developer**.
 
-🔗 Live: https://portafolio-71sj.vercel.app/
+🔗 **Demo (live):** https://portafolio-71sj.vercel.app/
+
+---
+
+## 👤 Sobre mí
+
+Soy **Claudio Barlassina**, desarrollador web **Full-Stack** enfocado en crear aplicaciones modernas, escalables y con buena experiencia de usuario. Me gusta trabajar en productos web claros, funcionales y mantenibles, desde la interfaz hasta la lógica y los datos.
+
+- Enfoque: desarrollo web full-stack
+- Intereses: aplicaciones web, e-commerce, interfaces responsive y UX cuidada
 
 ---
 
@@ -19,16 +27,11 @@ Full-Stack Web Developer.
 
 ## 📂 Proyectos destacados
 
-- **Star-Accesorios** – Ecommerce  
-  https://ecommerce-star-six.vercel.app/
+### Star-Accesorios (Ecommerce)
+- Descripción: tienda online de accesorios (ecommerce).
+- Demo: https://ecommerce-star-six.vercel.app/
 
-
----
-
-## 👤 Sobre mí
-
-Desarrollador Web Full-Stack enfocado en crear aplicaciones modernas,
-escalables y orientadas a la experiencia de usuario.
+> Si querés, puedo sumar más proyectos con descripción corta, stack y repositorio cuando me pases los datos.
 
 ---
 
